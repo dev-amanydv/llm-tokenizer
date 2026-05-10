@@ -58,8 +58,6 @@ def merge(ids, pair, idx):
         else:
             newIds.append(ids[i])
             i +=1
-    print(f"New Length: {len(newIds)}")
-    print("=========================")
     return newIds
 
 vocab_size = 276
@@ -79,6 +77,43 @@ for i in range(num_merges):
 # decoding
 
 vocab = {idx: bytes([idx]) for idx in range(256)}
+print("======================")
+print(vocab)
+print("======================")
+
+for (p1, p2), idx in merges.items():
+    vocab[idx] = vocab[p1] + vocab[p2]
+    print(vocab[idx])
+
+def decode(ids):
+    tokens = b"".join(vocab[idx] for idx in ids)
+    text = tokens.decode("utf-8", errors="replace") # to fix the error
+    return text
+
+print(decode(ids))
+print("======================")
+
+def encode(text):
+    tokens = text.encode('utf-8')
+    tokens = list(map(int,  tokens))
+    print(f"NORMAL ENCODING: {tokens}")
+    while len(tokens) >= 2:
+        stats = get_stats(tokens)
+        pair = min(stats, key=lambda p: merges.get(p, float("inf")))
+        if pair not in merges:
+            break # nothing else can be merged
+        idx = merges[pair]
+        tokens = merge(tokens, pair, idx)
+    print(f"BPE encoding: {tokens}")
+    return tokens
+text1 = "hello world"
+print(decode(encode("hello world")))
+text2 = decode(encode("hello world"))
+
+print(text1 == text2)
+
+
+
 
 
 
