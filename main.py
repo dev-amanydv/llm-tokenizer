@@ -1,3 +1,5 @@
+# pyrefly: ignore [missing-import]
+
 text = """Ｕｎｉｃｏｄｅ! 🅤🅝🅘🅒🅞🅓🅔‽ 🇺‌🇳‌🇮‌🇨‌🇴‌🇩‌🇪! 😄 The very name strikes fear and awe into the hearts of programmers worldwide. We all know we ought to “support Unicode” in our software (whatever that means—like using wchar_t for all the strings, right?). But Unicode can be abstruse, and diving into the thousand-page Unicode Standard plus its dozens of supplementary annexes, reports, and notes can be more than a little intimidating. I don’t blame programmers for still finding the whole thing mysterious, even 30 years after Unicode’s inception.
 
 A few months ago, I got interested in Unicode and decided to spend some time learning more about it in detail. In this article, I’ll give an introduction to it from a programmer’s point of view.
@@ -112,8 +114,32 @@ text2 = decode(encode("hello world"))
 
 print(text1 == text2)
 
+# Forced splits using regex patterns (GPT Series)
+import regex as re
 
 
+gpt2pat = re.compile(r"""'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)| \s+""")
 
+print(re.findall(gpt2pat, "Hello've world123 how's are you!!!?"))
+
+
+import tiktoken
+
+# GPT-2 (does not merge spaces)
+enc = tiktoken.get_encoding("gpt2")
+print(enc.encode("    hello world!!!"))
+
+enc = tiktoken.get_encoding("cl100k_base")
+print(enc.encode("    hello world!!!"))
+
+import os, json
+
+with open("encoder.json", "r") as f:
+    encoder = json.load(f)
+
+with open("vocab.bpe", 'r', encoding='utf-8') as f:
+    bpe_data = f.read()
+
+bpe_merges = [tuple(merge_str.split()) for merge_str in bpe_data.split('\n')[1:-1]]
 
 
