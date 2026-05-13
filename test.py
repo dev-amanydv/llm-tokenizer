@@ -13,13 +13,29 @@ def update_model(models):
     RESET = "\033[0m"
     print(f"   \033[38;5;233mSelect Model(↑/↓){RESET}")
     for i in models:
-        print(f"    \033[38:5:141m{i}{RESET}")
-    option = input("    ")
+        print(f"    \033[38:5:141m{i}")
+    option = input(f"\033[38;5;240m    > {RESET}")
     match option.strip():
         case 1 | "1" | "1." | "gpt2":
             model_name = models[0]
             model = model_name[3:]
             print(f"   \033[38;5;240mModel is set to \033[38;5;117m{model}{RESET}")
+        case 2 | "2" | "2." | "gpt-3.5-turbo":
+            model_name = models[1]
+            model = model_name[3:]
+            print(f"   \033[38;5;240mModel is set to \033[38;5;117m{model}{RESET}")
+        case 3 | "3" | "3." | "gpt-4":
+            model_name = models[2]
+            model = model_name[3:]
+            print(f"   \033[38;5;240mModel is set to \033[38;5;117m{model}{RESET}")
+        case 4 | "4" | "4." | "gpt-4o":
+            model_name = models[3]
+            model = model_name[3:]
+            print(f"   \033[38;5;240mModel is set to \033[38;5;117m{model}{RESET}")
+        case _:
+            print(f"   \033[38;5;240mInvalid model selection{RESET}")
+            return None
+    return model
 
 
 def render_token_bytes(token_bytes):
@@ -44,7 +60,7 @@ def render_token_bytes(token_bytes):
     print(f"\n\033[38;5;240m--------------------------{RESET}")
 
 
-def render_banner():
+def render_banner(model):
     FG_BRIGHT_GREEN = "\033[38:5:118m"
     FG_GREEN = "\033[38:5:34m"
     RESET = "\033[0m"
@@ -54,13 +70,13 @@ def render_banner():
     )
 
     print(
-        f"\033[38;5;240m(Use /model to change the model, the default is\033[38;5;248m o200k_base{RESET}\033[38;5;240m){RESET}\n"
+        f"\033[38;5;240m(Use /model to change the model, the default is\033[38;5;105m {model}{RESET}\033[38;5;240m){RESET}\n"
     )
 
 
-def handle_clear():
+def handle_clear(model):
     print("\033[2J\033[H", end="\n\n")
-    render_banner()
+    render_banner(model)
 
 
 def main():
@@ -71,21 +87,26 @@ def main():
         "3. gpt-4",
         "4. gpt-4o",
     ]
-
+    model_name = models[3]
+    model = model_name[3:]
     RESET = "\033[0m"
-    render_banner()
-    model = "gpt-4o"
+    render_banner(model)
+
 
     while True:
         text = input("> ")
         if text.startswith("/"):
             match text:
                 case "/model":
-                    update_model(models)
+                    new_model = update_model(models)
+                    if new_model:
+                        model = new_model
                     continue
                 case "/clear":
-                    handle_clear()
+                    handle_clear(model)
                     continue
+                case "/bye":
+                    break
                 case _:
                     print(f"   \033[38;5;240mInvalid command.{RESET}")
                     print(f"   \033[38;5;240m/clear -> to clear history.{RESET}")
