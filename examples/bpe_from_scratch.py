@@ -1,4 +1,8 @@
-# pyrefly: ignore [missing-import]
+
+
+from pathlib import Path
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 text = """Ｕｎｉｃｏｄｅ! 🅤🅝🅘🅒🅞🅓🅔‽ 🇺‌🇳‌🇮‌🇨‌🇴‌🇩‌🇪! 😄 The very name strikes fear and awe into the hearts of programmers worldwide. We all know we ought to “support Unicode” in our software (whatever that means—like using wchar_t for all the strings, right?). But Unicode can be abstruse, and diving into the thousand-page Unicode Standard plus its dozens of supplementary annexes, reports, and notes can be more than a little intimidating. I don’t blame programmers for still finding the whole thing mysterious, even 30 years after Unicode’s inception.
 
@@ -132,12 +136,12 @@ print(enc.encode("    hello world!!!"))
 enc = tiktoken.get_encoding("cl100k_base")
 print(enc.encode("    hello world!!!"))
 
-import os, json
+import json
 
-with open("encoder.json", "r") as f:
+with open(DATA_DIR / "encoder.json", "r") as f:
     encoder = json.load(f)
 
-with open("vocab.bpe", 'r', encoding='utf-8') as f:
+with open(DATA_DIR / "vocab.bpe", "r", encoding="utf-8") as f:
     bpe_data = f.read()
 
 bpe_merges = [tuple(merge_str.split()) for merge_str in bpe_data.split('\n')[1:-1]]
