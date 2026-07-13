@@ -9,8 +9,27 @@ tokenizer splits your input. Backed by [tiktoken](https://github.com/openai/tikt
 Requires Python 3.10+.
 
 ```bash
+pip install gpt-tokenizer
+```
+
+That installs the `gpt-tokenizer` command onto your `PATH`. To avoid touching
+your global Python, use [pipx](https://pipx.pypa.io) instead:
+
+```bash
+pipx install gpt-tokenizer
+```
+
+### Manual setup (from source)
+
+Clone the repo and install it in editable mode inside a virtual environment:
+
+```bash
+git clone https://github.com/dev-amanydv/llm-tokenizer.git
+cd llm-tokenizer
+
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+
 pip install -e .
 ```
 
